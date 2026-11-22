@@ -19,12 +19,17 @@ python Tools/BuildRelease.py --version 1.9.0
 
 Upload both `dist/OpenFodder-data-1.9.0.zip` and `dist/compat.json` to the same
 GitHub release. Tag pushes run this packaging automatically, including the
-submodule contents that GitHub's automatic source ZIP omits. Manual workflow runs
-only create downloadable workflow artifacts.
+submodule contents that GitHub's automatic source ZIP omits. For a manual run,
+choose the branch/ref to package and enter the release tag as `version`. Enable
+**Publish release assets** to attach the package to that tag, replacing existing
+assets. Leave it disabled to build workflow artifacts only. Manual runs package
+the selected checkout, so choose the intended release contents. The release tag
+must already exist when publishing.
 
 The workflow skips forks entirely. Packaging has read-only repository permissions;
-only the separate publishing job can write releases, and it runs only for version
-tag pushes in `OpenFodder/data`. Branch pushes and pull requests do not trigger it.
+only the separate publishing job can write releases. It runs for version-tag pushes
+or explicitly opted-in manual runs in `OpenFodder/data`. Branch pushes and pull
+requests do not trigger it.
 
 The ZIP extracts directly into the runtime root, alongside `openfodder.exe` for
 portable installs. It has no outer repository directory. The packager generates
